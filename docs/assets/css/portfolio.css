@@ -1,0 +1,118 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: transparent;
+}
+
+.navbar .logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f5c542;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ccc;
+  transition: color 0.3s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: #f5c542;
+}
+
+.portfolio-section {
+  padding: 40px;
+}
+
+.portfolio-section h1 {
+  margin-bottom: 20px;
+}
+
+.portfolio-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.portfolio-filters button {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition: all 0.3s;
+}
+
+.portfolio-filters button.active,
+.portfolio-filters button:hover {
+  color: #f5c542;
+  border-bottom: 2px solid #f5c542;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.portfolio-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  height: 320px;
+}
+
+.portfolio-card-link {
+  text-decoration: none; 
+  color: inherit;        
+  display: block;       
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+}
+
+.portfolio-card img {
+  width: 100%;
+  display: block;
+}
+
+.portfolio-card h3 {
+  margin: 15px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.portfolio-card p {
+  margin: 0 15px 15px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+
+.portfolio-card-link {
+  display: block;
+}
+
+
+.hidden {
+  display: none !important;
+}
