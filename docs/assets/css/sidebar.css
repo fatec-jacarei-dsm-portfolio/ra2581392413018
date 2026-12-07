@@ -1,0 +1,111 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem;
+  border-bottom: 1px solid #3a3a3a;
+  background: #2a2a2a;
+}
+
+.sidebar .personal-info-container {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.sidebar img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sidebar .role {
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  background: #3a3a3a;
+  font-size: 0.9rem;
+}
+
+.sidebar .info-container {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sidebar .info {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+
+.sidebar .info-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #3a3a3a;
+  color: #f0c75e;
+  font-size: 1.1rem;
+}
+
+.sidebar .info strong {
+  display: block;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.sidebar .socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.sidebar .socials a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  color: #f0c75e;
+  font-size: 1.4rem;
+}
+
+.sidebar .socials a:hover,
+.sidebar .socials a:focus-visible {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+@media (min-width: 769px) {
+  body {
+    --sidebar-width: 280px;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    justify-content: safe center;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    border-right: 1px solid #3a3a3a;
+    border-bottom: 0;
+  }
+
+  .sidebar + .main {
+    margin-left: var(--sidebar-width);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar img {
+    width: 80px;
+    height: 80px;
+  }
+}

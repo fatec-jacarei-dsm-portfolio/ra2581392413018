@@ -1,30 +1,16 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const cardLinks = document.querySelectorAll('.portfolio-card-link');
+const filterButtons = document.querySelectorAll('.portfolio-filters button');
+const projectCards = document.querySelectorAll('.portfolio-card');
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
- 
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
 
-      const filter = (btn.dataset.filter || btn.getAttribute('data-filter') || '').toLowerCase().trim();
+    filterButtons.forEach(candidate => {
+      candidate.setAttribute('aria-pressed', String(candidate === button));
+    });
 
-      cardLinks.forEach(link => {
-
-        const linkCategoryRaw = (link.dataset.category || link.getAttribute('data-category') || '');
-  
-        const innerCard = link.querySelector('.portfolio-card');
-        const innerCategoryRaw = (innerCard?.dataset?.category || innerCard?.getAttribute('data-category') || '');
-
-        const category = (linkCategoryRaw || innerCategoryRaw).toLowerCase().trim();
-
-        if (filter === 'all' || category === filter) {
-          link.classList.remove('hidden');
-        } else {
-          link.classList.add('hidden');
-        }
-      });
+    projectCards.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
     });
   });
 });
